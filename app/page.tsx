@@ -4,13 +4,8 @@ import { useRef, useState } from "react"
 import { Header } from "@/components/header"
 import { HeroSection } from "@/components/hero-section"
 import { FeaturesSection } from "@/components/features-section"
-import { PricingSection } from "@/components/pricing-section"
 import { PCSeatMap, type PC } from "@/components/pc-seat-map"
-import { BookingForm, type BookingData } from "@/components/booking-form"
-import { BookingSuccessDialog } from "@/components/booking-success-dialog"
 import { Footer } from "@/components/footer"
-import { ParticleBackground } from "@/components/particle-background"
-import { Monitor, Sparkles } from "lucide-react"
 
 const pcs: PC[] = [
   // Floor 1 - VIP Zone (8 seats)
@@ -69,7 +64,6 @@ export default function BookingPage() {
   const [selectedPCId, setSelectedPCId] = useState<number | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [showSuccess, setShowSuccess] = useState(false)
-  const [lastBooking, setLastBooking] = useState<BookingData | null>(null)
 
   const selectedPC = pcs.find(pc => pc.id === selectedPCId) || null
 
@@ -77,30 +71,11 @@ export default function BookingPage() {
     bookingRef.current?.scrollIntoView({ behavior: "smooth" })
   }
 
-  const handleBooking = async (data: BookingData) => {
-    setIsSubmitting(true)
-    
-    // Simulate server request
-    await new Promise(resolve => setTimeout(resolve, 1500))
-    
-    setLastBooking(data)
-    setShowSuccess(true)
-    setIsSubmitting(false)
-    setSelectedPCId(null)
-  }
-
-  const handleCloseSuccess = () => {
-    setShowSuccess(false)
-    setLastBooking(null)
-  }
-
   // Calculate total available
   const totalAvailable = pcs.length - bookedPCs.length
 
   return (
     <div className="min-h-screen bg-background relative">
-      {/* Particle background */}
-      <ParticleBackground />
       
       {/* Header with available seats indicator */}
       <Header onScrollToBooking={scrollToBooking} availableSeats={totalAvailable} />
@@ -110,97 +85,9 @@ export default function BookingPage() {
       
       {/* Features */}
       <FeaturesSection />
-      
-      {/* Pricing */}
-      <PricingSection onScrollToBooking={scrollToBooking} />
-      
-      {/* Booking Section */}
-      <section ref={bookingRef} className="py-32 px-4 relative overflow-hidden">
-        {/* Background elements */}
-        <div className="absolute inset-0 cyber-grid opacity-30" />
-        <div className="absolute top-1/4 left-0 w-125 h-125 bg-primary/20 rounded-full blur-[200px] pointer-events-none" />
-        <div className="absolute bottom-1/4 right-0 w-125 h-125 bg-accent/20 rounded-full blur-[200px] pointer-events-none" />
-        
-        <div className="max-w-7xl mx-auto relative">
-          {/* Section header */}
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-3 px-5 py-2.5 ultra-glass rounded-full text-sm mb-8">
-              <Monitor className="w-4 h-4 text-primary" />
-              <span className="text-muted-foreground">Онлайн-бронирование</span>
-              <div className="w-px h-4 bg-border" />
-              <span className="text-primary font-bold">{totalAvailable} мест свободно</span>
-            </div>
-            <h2 className="text-5xl md:text-6xl lg:text-7xl font-black tracking-tight mb-6">
-              <span className="text-foreground">Выбери своё </span>
-              <span className="text-primary text-glow">место</span>
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto text-balance">
-              3 этажа, 38 игровых станций. Выбери зону и забронируй на удобное время
-            </p>
-          </div>
-
-          {/* Booking grid */}
-          <div className="grid lg:grid-cols-5 gap-8 items-start">
-            {/* Seat Map */}
-            <div className="lg:col-span-3">
-              <div className="ultra-glass rounded-3xl p-4 md:p-8">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
-                    <Sparkles className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-foreground">Карта зала</h3>
-                    <p className="text-xs text-muted-foreground">Выбери этаж и место</p>
-                  </div>
-                </div>
-                <PCSeatMap 
-                  pcs={pcs}
-                  selectedPC={selectedPCId}
-                  bookedPCs={bookedPCs}
-                  onSelectPC={setSelectedPCId}
-                />
-              </div>
-            </div>
-
-            {/* Booking Form */}
-            <div className="lg:col-span-2 lg:sticky lg:top-28">
-              <div className="ultra-glass rounded-3xl p-6 md:p-8 neon-border">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="relative">
-                    <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
-                      <Monitor className="w-5 h-5 text-primary" />
-                    </div>
-                    <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
-                      <span className="relative inline-flex rounded-full h-3 w-3 bg-primary" />
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-foreground">Оформление брони</h3>
-                    <p className="text-xs text-muted-foreground">Заполни данные для бронирования</p>
-                  </div>
-                </div>
-                <BookingForm 
-                  selectedPC={selectedPC}
-                  onSubmit={handleBooking}
-                  isSubmitting={isSubmitting}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Footer */}
       <Footer />
-
-      {/* Success Dialog */}
-      <BookingSuccessDialog 
-        isOpen={showSuccess}
-        onClose={handleCloseSuccess}
-        booking={lastBooking}
-        pc={lastBooking ? pcs.find(pc => pc.id === lastBooking.pcId) || null : null}
-      />
     </div>
   )
 }

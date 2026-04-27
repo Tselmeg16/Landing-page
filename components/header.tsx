@@ -1,12 +1,8 @@
-"use client"
+"use client";
 
-import { Gamepad2, MapPin, Clock, Phone, Menu, Zap } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import {
-  Sheet,
-  SheetContent,
-  SheetTrigger,
-} from "@/components/ui/sheet"
+import { Gamepad2, MapPin, Clock, Phone, Menu, Zap } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 interface HeaderProps {
   onScrollToBooking: () => void;
@@ -29,27 +25,36 @@ export function Header({ onScrollToBooking }: HeaderProps) {
               </div>
               <div>
                 <h1 className="text-xl font-black text-foreground tracking-tight">
-                  CYBER<span className="text-primary">ZONE</span>
+                  JOY<span className="text-primary">HUB</span>
                 </h1>
               </div>
             </div>
-            
+
             {/* Desktop nav */}
             <div className="hidden lg:flex items-center gap-8">
               <nav className="flex items-center gap-6 text-sm text-muted-foreground">
-                <a href="#" className="hover:text-foreground transition-colors font-medium">
-                  Тарифы
+                <a
+                  href="#"
+                  className="hover:text-foreground transition-colors font-medium"
+                >
+                  Үнэ
                 </a>
-                <a href="#" className="hover:text-foreground transition-colors font-medium">
-                  О нас
+                <a
+                  href="#"
+                  className="hover:text-foreground transition-colors font-medium"
+                >
+                  Бидний тухай
                 </a>
-                <a href="#" className="hover:text-foreground transition-colors font-medium">
-                  Контакты
+                <a
+                  href="#"
+                  className="hover:text-foreground transition-colors font-medium"
+                >
+                  Холбоо барих
                 </a>
               </nav>
-              
+
               <div className="h-6 w-px bg-border" />
-              
+
               <div className="flex items-center gap-4 text-sm text-muted-foreground">
                 <div className="flex items-center gap-2 hover:text-foreground transition-colors">
                   <Clock className="w-4 h-4 text-primary" />
@@ -57,76 +62,73 @@ export function Header({ onScrollToBooking }: HeaderProps) {
                 </div>
                 <div className="flex items-center gap-2 hover:text-foreground transition-colors">
                   <Phone className="w-4 h-4 text-primary" />
-                  <span>+7 (999) 123-45-67</span>
+                  <span>+976 88261611</span>
                 </div>
               </div>
-              
+
               <Button onClick={onScrollToBooking} className="font-bold gap-2">
                 <Zap className="w-4 h-4" />
-                Забронировать
+                Захиалга хийх
               </Button>
             </div>
 
             {/* Mobile nav */}
-            <div className="flex lg:hidden items-center gap-3">
-              <Button onClick={onScrollToBooking} size="sm" className="font-bold gap-2">
+            <div className="flex lg:hidden items-center gap-2">
+              <Button
+                onClick={onScrollToBooking}
+                size="sm"
+                className="font-bold gap-2 px-3"
+              >
                 <Zap className="w-4 h-4" />
-                Бронь
+                Захиалах
               </Button>
-              
+
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className="bg-transparent">
+                  <Button size="icon" variant="outline" className="shrink-0">
                     <Menu className="w-5 h-5" />
                   </Button>
                 </SheetTrigger>
-                <SheetContent side="right" className="ultra-glass border-l-border w-80">
-                  <div className="flex flex-col gap-8 mt-8">
-                    {/* Logo in sheet */}
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center">
-                        <Gamepad2 className="w-6 h-6 text-primary" />
-                      </div>
-                      <h2 className="text-xl font-black text-foreground tracking-tight">
-                        CYBER<span className="text-primary">ZONE</span>
-                      </h2>
-                    </div>
-                    
-                    {/* Nav links */}
-                    <nav className="flex flex-col gap-4">
-                      <a href="#" className="text-lg font-medium text-foreground hover:text-primary transition-colors">
-                        Тарифы
+
+                <SheetContent side="right" className="w-[260px] px-6 py-6">
+                  <div className="flex flex-col gap-8">
+                    {/* Links */}
+                    <nav className="flex flex-col gap-5 text-base">
+                      <a
+                        href="#"
+                        className="font-medium hover:text-primary transition-colors"
+                      >
+                        Үнэ
                       </a>
-                      <a href="#" className="text-lg font-medium text-foreground hover:text-primary transition-colors">
-                        О нас
+                      <a
+                        href="#"
+                        className="font-medium hover:text-primary transition-colors"
+                      >
+                        Бидний тухай
                       </a>
-                      <a href="#" className="text-lg font-medium text-foreground hover:text-primary transition-colors">
-                        Контакты
+                      <a
+                        href="#"
+                        className="font-medium hover:text-primary transition-colors"
+                      >
+                        Холбоо барих
                       </a>
                     </nav>
-                    
-                    <div className="h-px bg-border" />
-                    
-                    {/* Contact info */}
-                    <div className="flex flex-col gap-4">
-                      <div className="flex items-center gap-3 text-muted-foreground">
-                        <MapPin className="w-5 h-5 text-primary" />
-                        <span>ул. Игровая, 42</span>
-                      </div>
-                      <div className="flex items-center gap-3 text-muted-foreground">
-                        <Clock className="w-5 h-5 text-primary" />
+
+                    {/* Divider */}
+                    <div className="border-t" />
+
+                    {/* Info */}
+                    <div className="flex flex-col gap-4 text-sm text-muted-foreground">
+                      <div className="flex items-center gap-2">
+                        <Clock className="w-4 h-4 text-primary shrink-0" />
                         <span>10:00 — 02:00</span>
                       </div>
-                      <div className="flex items-center gap-3 text-muted-foreground">
-                        <Phone className="w-5 h-5 text-primary" />
-                        <span>+7 (999) 123-45-67</span>
+
+                      <div className="flex items-center gap-2">
+                        <Phone className="w-4 h-4 text-primary shrink-0" />
+                        <span>+976 88261611</span>
                       </div>
                     </div>
-                    
-                    <Button onClick={onScrollToBooking} size="lg" className="mt-4 font-bold gap-2">
-                      <Zap className="w-5 h-5" />
-                      Забронировать
-                    </Button>
                   </div>
                 </SheetContent>
               </Sheet>
@@ -135,5 +137,5 @@ export function Header({ onScrollToBooking }: HeaderProps) {
         </div>
       </div>
     </header>
-  )
+  );
 }

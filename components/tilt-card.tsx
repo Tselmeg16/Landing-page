@@ -43,7 +43,7 @@ export function TiltCard({ children, className, glareEnabled = true }: TiltCardP
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={cn("relative transition-transform duration-200 ease-out", className)}
+      className={cn("relative transition-transform duration-200 ease-out mb-8", className)}
       style={{ transform, transformStyle: "preserve-3d" }}
     >
       {children}

@@ -14,22 +14,22 @@ export function Footer() {
         
         <div className="max-w-4xl mx-auto text-center relative">
           <h2 className="text-4xl md:text-5xl font-black mb-6">
-            <span className="text-foreground">Готов к </span>
-            <span className="text-primary text-glow">игре</span>
+            <span className="text-foreground">Тоглоход </span>
+            <span className="text-primary text-glow">бэлэн vv</span>
             <span className="text-foreground">?</span>
           </h2>
           <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
-            Забронируй место прямо сейчас и получи первый час со скидкой 20%
+            Суудлаа одоо захиалж, эхний цагаа 20%-ийн хөнгөлөлттэй аваарай
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <div className="flex w-full max-w-md">
               <Input 
-                placeholder="Введи свой email" 
+                placeholder="Өөрийн и‑мэйл хаягаа оруулна уу" 
                 className="rounded-r-none bg-secondary/50 border-r-0 h-14 text-lg"
               />
               <Button className="rounded-l-none h-14 px-6 font-bold gap-2">
                 <Send className="w-5 h-5" />
-                Подписаться
+                Бүртгүүлэх
               </Button>
             </div>
           </div>
@@ -51,12 +51,12 @@ export function Footer() {
                 </div>
                 <div>
                   <h3 className="text-2xl font-black text-foreground tracking-tight">
-                    CYBER<span className="text-primary">ZONE</span>
+                    JOY<span className="text-primary">HUB</span>
                   </h3>
                 </div>
               </div>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                Премиальный киберспортивный клуб с топовым железом и идеальными условиями для геймеров.
+                Шилдэг тоног төхөөрөмжтэй, тоглогчдод зориулсан дээд зэрэглэлийн киберспортын клуб.
               </p>
               {/* Social */}
               <div className="flex gap-3">
@@ -83,30 +83,30 @@ export function Footer() {
 
             {/* Quick Links */}
             <div>
-              <h4 className="font-bold text-foreground mb-6 text-lg">Навигация</h4>
-              <ul className="space-y-4">
+              <h4 className="font-bold text-foreground mb-6 text-lg">Цэс</h4>
+              <ul className="space-y-4 flex flex-col items-start">
                 <li>
                   <a href="#" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group">
-                    <Zap className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    Тарифы
+                    <Zap className="w-4 h-4" />
+                    Үнэ
                   </a>
                 </li>
                 <li>
                   <a href="#" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group">
-                    <Zap className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    Бронирование
+                    <Zap className="w-4 h-4" />
+                    Захиалга
                   </a>
                 </li>
                 <li>
                   <a href="#" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group">
-                    <Zap className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    О клубе
+                    <Zap className="w-4 h-4" />
+                    Клубын танилцуулга
                   </a>
                 </li>
                 <li>
                   <a href="#" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group">
-                    <Zap className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    Турниры
+                    <Zap className="w-4 h-4" />
+                    Тэмцээнүүд
                   </a>
                 </li>
               </ul>
@@ -114,49 +114,49 @@ export function Footer() {
 
             {/* Contacts */}
             <div>
-              <h4 className="font-bold text-foreground mb-6 text-lg">Контакты</h4>
+              <h4 className="font-bold text-foreground mb-6 text-lg">Холбоо барих</h4>
               <ul className="space-y-4 text-muted-foreground">
                 <li className="flex items-start gap-3 hover:text-foreground transition-colors">
                   <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                  <span>г. Москва,<br />ул. Игровая, 42</span>
+                  <span>Улаанбаатар<br /></span>
                 </li>
                 <li className="flex items-center gap-3 hover:text-foreground transition-colors">
                   <Clock className="w-5 h-5 text-primary shrink-0" />
-                  <span>Ежедневно 10:00 — 02:00</span>
+                  <span>Өдөр бүр 10:00–02:00 хүртэл нээлттэй</span>
                 </li>
                 <li className="flex items-center gap-3 hover:text-foreground transition-colors">
                   <Phone className="w-5 h-5 text-primary shrink-0" />
-                  <span>+7 (999) 123-45-67</span>
+                  <span>+976 88261611</span>
                 </li>
                 <li className="flex items-center gap-3 hover:text-foreground transition-colors">
                   <Mail className="w-5 h-5 text-primary shrink-0" />
-                  <span>info@cyberzone.ru</span>
+                  <span>joyhub@gmail.com</span>
                 </li>
               </ul>
             </div>
 
             {/* Legal */}
             <div>
-              <h4 className="font-bold text-foreground mb-6 text-lg">Информация</h4>
+              <h4 className="font-bold text-foreground mb-6 text-lg">Мэдээлэл</h4>
               <ul className="space-y-4">
                 <li>
                   <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                    Политика конфиденциальности
+                    Хувийн мэдээлэл
                   </a>
                 </li>
                 <li>
                   <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                    Пользовательское соглашение
+                    Үйлчилгээний нөхцөл
                   </a>
                 </li>
                 <li>
                   <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                    Правила клуба
+                    Клубын дүрэм
                   </a>
                 </li>
                 <li>
                   <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                    Возврат средств
+                    Буцаан төлөх нөхцөл
                   </a>
                 </li>
               </ul>
@@ -165,9 +165,9 @@ export function Footer() {
 
           {/* Bottom */}
           <div className="pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-            <p>2026 CYBERZONE. Все права защищены.</p>
+            <p>2026 JOYHUB. Бүх эрх хуулиар хамгаалагдсан.</p>
             <p className="flex items-center gap-2">
-              Сделано с <span className="text-primary">любовью</span> для геймеров
+              Тоглогчдод <span className="text-primary">зориулан</span> бүтээгдсэн
             </p>
           </div>
         </div>

@@ -6,45 +6,45 @@ import { TiltCard } from "@/components/tilt-card"
 const features = [
   { 
     icon: Cpu, 
-    title: "Мощное железо", 
-    description: "RTX 4060 - 4080, Intel i5 - i9 последнего поколения",
+    title: "Техник хангамж", 
+    description: "RTX 4060 - 4080, Intel i5 - i9 арван дөрөвдүгээр үе",
     accent: "primary",
     badge: "TOP"
   },
   { 
     icon: MonitorPlay, 
-    title: "240Hz мониторы", 
-    description: "Профессиональные игровые мониторы без разрывов",
+    title: "240Hz дэлгэц", 
+    description: "Чанартай дүрс үзүүлдэг мэргэжлийн тоглоомын дэлгэц",
     accent: "accent",
-    badge: null
+    badge: "TOP"
   },
   { 
     icon: Headphones, 
-    title: "Про-периферия", 
-    description: "HyperX, Logitech, Razer - топовые девайсы",
+    title: "Gaming gears", 
+    description: "HyperX, Logitech, Razer — шилдэг gaming gears",
     accent: "primary",
-    badge: null
+    badge: "TOP"
   },
   { 
     icon: Zap, 
-    title: "Гигабитный интернет", 
-    description: "Минимальный пинг для онлайн-игр",
+    title: "Өндөр хурдны интернет", 
+    description: "Онлайн тоглоомд зориулсан хамгийн бага ping",
     accent: "accent",
-    badge: "FAST"
+    badge: "TOP"
   },
   { 
     icon: Shield, 
-    title: "Комфорт и чистота", 
-    description: "Кондиционирование, шумоизоляция, санитарная обработка",
+    title: "Тав тух, цэвэр орчин", 
+    description: "Агааржуулалт, дуу тусгаарлалт, ариутгасан орчин",
     accent: "primary",
-    badge: null
+    badge: "TOP"
   },
   { 
     icon: Clock, 
-    title: "Работаем допоздна", 
-    description: "Ежедневно с 10:00 до 02:00 - играй сколько хочешь",
+    title: "Цагийн хувиар", 
+    description: "Өдөр бүр 10:00–02:00 хүртэл нээлттэй — хүссэнээрээ тогло",
     accent: "accent",
-    badge: "24/7"
+    badge: "TOP"
   },
 ]
 
@@ -61,14 +61,14 @@ export function FeaturesSection() {
         <div className="text-center mb-20">
           <div className="inline-flex items-center gap-3 px-5 py-2.5 ultra-glass rounded-full text-sm mb-8">
             <Sparkles className="w-4 h-4 text-primary" />
-            <span className="text-muted-foreground">Почему выбирают нас</span>
+            <span className="text-muted-foreground">Яагаад биднийг сонгох ёстой вэ?</span>
           </div>
           <h2 className="text-5xl md:text-6xl lg:text-7xl font-black tracking-tight mb-6">
-            <span className="text-foreground">Всё для </span>
-            <span className="text-primary text-glow">победы</span>
+            <span className="text-foreground">Ялалтын </span>
+            <span className="text-primary text-glow">бvх зvйл</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto text-balance">
-            Создаём идеальные условия для геймеров любого уровня
+            Яамар ч түвшний тоглогчдод тохирсон төгс орчин
           </p>
         </div>
 
