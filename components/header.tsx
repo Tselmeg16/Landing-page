@@ -37,12 +37,6 @@ export function Header({ onScrollToBooking }: HeaderProps) {
                   href="#"
                   className="hover:text-foreground transition-colors font-medium"
                 >
-                  Үнэ
-                </a>
-                <a
-                  href="#"
-                  className="hover:text-foreground transition-colors font-medium"
-                >
                   Бидний тухай
                 </a>
                 <a
@@ -58,7 +52,7 @@ export function Header({ onScrollToBooking }: HeaderProps) {
               <div className="flex items-center gap-4 text-sm text-muted-foreground">
                 <div className="flex items-center gap-2 hover:text-foreground transition-colors">
                   <Clock className="w-4 h-4 text-primary" />
-                  <span>10:00 — 02:00</span>
+                  <span>00:00 - 00:00</span>
                 </div>
                 <div className="flex items-center gap-2 hover:text-foreground transition-colors">
                   <Phone className="w-4 h-4 text-primary" />
@@ -98,12 +92,6 @@ export function Header({ onScrollToBooking }: HeaderProps) {
                         href="#"
                         className="font-medium hover:text-primary transition-colors"
                       >
-                        Үнэ
-                      </a>
-                      <a
-                        href="#"
-                        className="font-medium hover:text-primary transition-colors"
-                      >
                         Бидний тухай
                       </a>
                       <a
@@ -121,7 +109,7 @@ export function Header({ onScrollToBooking }: HeaderProps) {
                     <div className="flex flex-col gap-4 text-sm text-muted-foreground">
                       <div className="flex items-center gap-2">
                         <Clock className="w-4 h-4 text-primary shrink-0" />
-                        <span>10:00 — 02:00</span>
+                        <span>00:00 - 00:00</span>
                       </div>
 
                       <div className="flex items-center gap-2">

@@ -86,14 +86,14 @@ export function HeroSection({ onScrollToBooking }: HeroSectionProps) {
           <Button
             size="lg"
             onClick={onScrollToBooking}
-            className="relative h-16 px-10 text-lg font-bold overflow-hidden group"
+            className="relative h-16 px-10 text-lg font-bold overflow-hidden"
           >
             <span className="relative z-10 flex items-center gap-2">
-              <Zap className="w-5 h-5 group-hover:animate-pulse" />
+              <Zap className="w-5 h-5 animate-pulse" />
               Одоо захиалах
             </span>
 
-            <div className="absolute inset-0 bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_100%] animate-border-dance opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="absolute inset-0 bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_100%] animate-border-dance opacity-0 opacity-100 transition-opacity" />
           </Button>
         </div>
 
@@ -129,8 +129,7 @@ export function HeroSection({ onScrollToBooking }: HeroSectionProps) {
           <TiltCard>
             <StatCard
               icon={Check}
-              value={1}
-              suffix="Gbt"
+              value="∞"
               label="Баталгаатай"
               color="accent"
             />
@@ -150,7 +149,7 @@ function StatCard({
   color,
 }: {
   icon: typeof Monitor;
-  value: number;
+  value: number | string;
   label: string;
   suffix?: string;
   prefix?: string;
@@ -172,7 +171,15 @@ function StatCard({
           color === "primary" ? "text-primary" : "text-accent"
         }`}
       >
-        <AnimatedCounter value={value} prefix={prefix} suffix={suffix} />
+        {value === "∞" ? (
+          <span className="text-4xl font-bold">∞</span>
+        ) : (
+          <AnimatedCounter
+            value={value as number}
+            prefix={prefix}
+            suffix={suffix}
+          />
+        )}
       </div>
       <div className="text-sm text-muted-foreground font-medium">{label}</div>
     </div>
